@@ -29,7 +29,7 @@ keywords:
 authors:
   - family-names: "Wang"
     given-names: "Hao"
-    affiliation: "School of Physics and Technology, Wuhan University"
+    affiliation: "School of Physics, Wuhan University"
     email: "doctorwanghao@qq.com"
 preferred-citation:
   type: software
@@ -38,4 +38,4 @@ preferred-citation:
   authors:
     - family-names: "Wang"
       given-names: "Hao"
-      affiliation: "School of Physics and Technology, Wuhan University"
+      affiliation: "School of Physics, Wuhan University"

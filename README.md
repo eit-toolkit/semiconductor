@@ -135,6 +135,6 @@ The only obligation is to **keep the copyright and license notice in copies**. O
 
 ## Contact and acknowledgements
 
-The collection grew out of the smart-course program for *Semiconductor Physics* at the School of Physics and Technology, Wuhan University.
+The collection grew out of the smart-course program for *Semiconductor Physics* at the School of Physics, Wuhan University.
 
 Feedback and collaboration: doctorwanghao@qq.com
