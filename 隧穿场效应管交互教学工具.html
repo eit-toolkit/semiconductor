@@ -1643,14 +1643,14 @@ function drawDevL(g, d, W, H, t) {
 
   /* ---- 器件剖面 ---- */
   const yG0 = 12, hG = 20, yOx = yG0 + hG, hOx = 12, yS0 = yOx + hOx, hS = 56;
-  rrect(g, x0, yG0, uw, hG, 4, "#c9d2dc", "#8b97a6");
-  rrect(g, x0, yOx, uw, hOx, 3, "#f6e2b8", "#d9b96a");
+  const GXL = xOf(XJ - 0.7), GXR = xOf(XD - 0.9), SPW = 9; rrect(g, GXL, yG0, GXR - GXL, hG, 4, "#c9d2dc", "#8b97a6"); rrect(g, GXL - SPW, yG0, SPW, yS0 - yG0, 2, "#e8edf2", "#9aa5b1"); rrect(g, GXR, yG0, SPW, yS0 - yG0, 2, "#e8edf2", "#9aa5b1"); // 栅只定义在本征沟道：源端微重叠使隧穿结落在栅场内，漏端欠叠压双极性漏电
+  rrect(g, GXL, yOx, GXR - GXL, hOx, 3, "#f6e2b8", "#d9b96a");
   /* 三个区：P⁺ / I / N⁺ */
   rrect(g, xOf(0), yS0, xOf(XJ) - xOf(0), hS, 3, "rgba(217,74,61,0.14)", "rgba(217,74,61,0.45)");
   rrect(g, xOf(XJ), yS0, xOf(XD) - xOf(XJ), hS, 3, "rgba(25,118,210,0.06)", "rgba(25,118,210,0.22)");
   rrect(g, xOf(XD), yS0, xOf(XNM) - xOf(XD), hS, 3, "rgba(25,118,210,0.14)", "rgba(25,118,210,0.45)");
-  lbl(g, "栅极 G", x0 + 8, yG0 + hG / 2, "#5c6b7a", 11.5, "left", true);
-  lbl(g, "栅氧", x0 + 8, yOx + hOx / 2, "#8a6d30", 10.5);
+  lbl(g, "栅极 G", (GXL + GXR) / 2, yG0 + hG / 2, "#5c6b7a", 11.5, "center", true);
+  lbl(g, "栅氧", (GXL + GXR) / 2, yOx + hOx / 2, "#8a6d30", 10.5, "center");
   lbl(g, "P⁺ 源区", (xOf(0) + xOf(XJ)) / 2, yS0 + hS / 2, C_P, 12, "center", true);
   lbl(g, "I 沟道", (xOf(XJ) + xOf(XD)) / 2, yS0 + hS / 2, "#5c6b7a", 12, "center", true);
   lbl(g, "N⁺ 漏区", (xOf(XD) + xOf(XNM)) / 2, yS0 + hS / 2, C_N, 12, "center", true);
