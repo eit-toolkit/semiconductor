@@ -314,7 +314,7 @@ var FWP = /[\u3000\u3001\u3002\uFF01\uFF0C\uFF0F\uFF1A\uFF1B\uFF1F\uFF08\uFF09\u
 var FWP_M = { "\u3000": " ", "\u3001": ", ", "\u3002": ". ", "\uFF01": "! ",
               "\uFF0C": ", ", "\uFF0F": " / ", "\uFF1A": ": ", "\uFF1B": "; ", "\uFF1F": "? ",
               "\uFF08": " (", "\uFF09": ")", "\uFF1D": " = " };
-function T(s) {
+function T(s) { var _r = __T_RAW(s); return typeof _r === "string" && /(^|[\s(])-\d/.test(_r) ? _r.replace(/(^|[\s(])-(\d)/g, "$1\u2212$2") : _r; } function __T_RAW(s) {
   var v = _T(s);
   if (LANG !== "en" || typeof v !== "string") return v;
   return v.replace(FWP, function (c) { return FWP_M[c]; });
@@ -772,7 +772,7 @@ var I18N = {
   " m/s，电子表现得像无质量的相对论粒子，迁移率极高。关键在于两者": " m/s, so the electrons behave like massless relativistic particles with extremely high mobility. The key point is that the two ",
   "在空间上分开": "are separated in space",
   "：σ 骨架锁在平面内、负责把原子钉住；π 电子云悬在平面上下、可以在整个平面自由移动。所以「把结构撑住」和「让电子跑起来」这两件事由两套不同的轨道分别承担 —— 这就是石墨烯能同时拥有极高力学强度和极高载流子迁移率的原因。": ": the σ framework is locked into the plane and pins the atoms in place, while the π cloud hangs above and below the plane and can move freely across it. So 'holding the structure up' and 'letting the electrons run' are carried by two different sets of orbitals — which is why graphene can have both exceptional mechanical strength and exceptional carrier mobility.",
-  "本工具是 EIT-SP（半导体物理交互式教学工具箱）的一部分（武汉大学物理学院《半导体物理》智慧课程），以 MIT 协议开源，可自由使用与二次开发；转载请保留出处。反馈意见 ": "This tool is part of EIT-SP (Educational Interactive Toolkit for Semiconductor Physics), built for the smart course on Semiconductor Physics at the School of Physics, Wuhan University. It is open source under the MIT license and free to use and build upon; if you redistribute it, please keep the attribution. Feedback: ",
+  "本工具是 EIT-SP（半导体物理交互式教学工具箱）的一部分（武汉大学物理学院《半导体物理》智慧课程），以 MIT 协议开源，可自由使用与二次开发；转载请保留出处。反馈意见 ": "This tool is part of EIT-SP, the Educational Interactive Toolkit for Semiconductor Physics (School of Physics, Wuhan University). Released under the MIT license: free to use, modify and redistribute, including commercially. Please keep this attribution. Feedback ",
   "① 基态碳原子": "① Ground-state carbon atom",
   "基态碳原子": "Ground-state carbon atom",
   "② sp² 杂化后": "② After sp² hybridization",
@@ -937,7 +937,7 @@ function i18nNode(n) {
   if (el.closest && el.closest("[data-noi18n]")) return;
   var cur = n.nodeValue;
   if (n.__orig === undefined || (cur !== n.__last && cur !== n.__orig)) n.__orig = cur;
-  var want = LANG === "en" ? T(n.__orig) : n.__orig;
+  var want = (function (v) { return typeof v === "string" && /(^|[\s(])-\d/.test(v) ? v.replace(/(^|[\s(])-(\d)/g, "$1\u2212$2") : v; })(LANG === "en" ? T(n.__orig) : n.__orig);
   if (want !== cur) n.nodeValue = want;
   n.__last = want;
 }

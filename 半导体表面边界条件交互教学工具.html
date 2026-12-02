@@ -310,7 +310,7 @@ var FWP = /[\u3001\u3002\uFF01\uFF0C\uFF1A\uFF1B\uFF1F\uFF08\uFF09\uFF1D]/g;
 var FWP_M = { "\u3001": ", ", "\u3002": ". ", "\uFF01": "! ", "\uFF0C": ", ",
               "\uFF1A": ": ", "\uFF1B": "; ", "\uFF1F": "? ", "\uFF08": " (",
               "\uFF09": ")", "\uFF1D": " = " };
-function T(s) {
+function T(s) { var _r = __T_RAW(s); return typeof _r === "string" && /(^|[\s(])-\d/.test(_r) ? _r.replace(/(^|[\s(])-(\d)/g, "$1\u2212$2") : _r; } function __T_RAW(s) {
   var v = _T(s);
   if (LANG !== "en" || typeof v !== "string") return v;
   return v.replace(FWP, function (c) { return FWP_M[c]; });
@@ -887,7 +887,7 @@ function i18nNode(n) {
   if (el.closest && el.closest("[data-noi18n]")) return;
   var cur = n.nodeValue;
   if (n.__orig === undefined || (cur !== n.__last && cur !== n.__orig)) n.__orig = cur;
-  var want = LANG === "en" ? FWN(T(n.__orig)) : n.__orig;
+  var want = (function (v) { return typeof v === "string" && /(^|[\s(])-\d/.test(v) ? v.replace(/(^|[\s(])-(\d)/g, "$1\u2212$2") : v; })(LANG === "en" ? FWN(T(n.__orig)) : n.__orig);
   if (want !== cur) n.nodeValue = want;
   n.__last = want;
 }

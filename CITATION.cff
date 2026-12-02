@@ -13,12 +13,12 @@ abstract: >-
   Each tool is a self-contained HTML file with no build step, no external
   libraries and no network requests, so it runs offline and remains usable
   without maintenance.
-version: 0.50
-date-released: "2026-11-11"
+version: 0.60
+date-released: "2026-12-02"
 license: MIT
 type: software
 repository-code: "https://github.com/eit-toolkit/semiconductor"
-url: "https://wlsyzx.whu.edu.cn/semiconductor/index_pinyin.htm"
+url: "https://eit-toolkit.github.io/semiconductor/index_en.htm"
 keywords:
   - semiconductor physics
   - physics education

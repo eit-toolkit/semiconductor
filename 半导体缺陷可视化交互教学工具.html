@@ -319,7 +319,7 @@ function trimMap() {
   return m;
 }
 /* eslint-disable no-use-before-define */
-function T(s) {
+function T(s) { var _r = __T_RAW(s); return typeof _r === "string" && /(^|[\s(])-\d/.test(_r) ? _r.replace(/(^|[\s(])-(\d)/g, "$1\u2212$2") : _r; } function __T_RAW(s) {
   if (LANG !== "en" || typeof s !== "string" || !s) return s;
   if (!/[一-鿿]/.test(s)) return s;
   if (Object.prototype.hasOwnProperty.call(I18N, s)) return I18N[s];
@@ -810,7 +810,7 @@ function i18nNode(n) {
   if (el.closest && el.closest("[data-noi18n]")) return;
   var cur = n.nodeValue;
   if (n.__orig === undefined || (cur !== n.__last && cur !== n.__orig)) n.__orig = cur;
-  var want = LANG === "en" ? FWN(T(n.__orig)) : n.__orig;
+  var want = (function (v) { return typeof v === "string" && /(^|[\s(])-\d/.test(v) ? v.replace(/(^|[\s(])-(\d)/g, "$1\u2212$2") : v; })(LANG === "en" ? FWN(T(n.__orig)) : n.__orig);
   if (want !== cur) n.nodeValue = want;
   n.__last = want;
 }

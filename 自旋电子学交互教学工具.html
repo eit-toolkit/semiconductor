@@ -366,7 +366,7 @@ var FWP = /[\u3000\u3001\u3002\uFF01\uFF0C\uFF0F\uFF1A\uFF1B\uFF1F\uFF08\uFF09\u
 var FWP_M = { "\u3000": " ", "\u3001": ", ", "\u3002": ". ", "\uFF01": "! ",
               "\uFF0C": ", ", "\uFF0F": " / ", "\uFF1A": ": ", "\uFF1B": "; ", "\uFF1F": "? ",
               "\uFF08": " (", "\uFF09": ")", "\uFF1D": " = " };
-function T(s) {
+function T(s) { var _r = __T_RAW(s); return typeof _r === "string" && /(^|[\s(])-\d/.test(_r) ? _r.replace(/(^|[\s(])-(\d)/g, "$1\u2212$2") : _r; } function __T_RAW(s) {
   var v = _T(s);
   if (LANG !== "en" || typeof v !== "string") return v;
   return v.replace(FWP, function (c) { return FWP_M[c]; });
@@ -671,7 +671,7 @@ var I18N = {
   "，它": ", which ",
   "当前": "Present",
   "剩余": "remaining",
-  "本工具是 EIT-SP（半导体物理交互式教学工具箱）的一部分（武汉大学物理学院《半导体物理》智慧课程），以 MIT 协议开源，可自由使用与二次开发；转载请保留出处。反馈意见 ": "This tool is part of EIT-SP (Educational Interactive Toolkit for Semiconductor Physics), built for the smart course on Semiconductor Physics at the School of Physics, Wuhan University. It is open source under the MIT license and free to use and build upon; if you redistribute it, please keep the attribution. Feedback: ",
+  "本工具是 EIT-SP（半导体物理交互式教学工具箱）的一部分（武汉大学物理学院《半导体物理》智慧课程），以 MIT 协议开源，可自由使用与二次开发；转载请保留出处。反馈意见 ": "This tool is part of EIT-SP, the Educational Interactive Toolkit for Semiconductor Physics (School of Physics, Wuhan University). Released under the MIT license: free to use, modify and redistribute, including commercially. Please keep this attribution. Feedback ",
   "寿命": "lifetime",
   "寿命 ": "Lifetime ",
   " 涨到 ": " rises to ",
@@ -962,7 +962,7 @@ function i18nNode(n) {
   if (el.closest && el.closest("[data-noi18n]")) return;
   var cur = n.nodeValue;
   if (n.__orig === undefined || (cur !== n.__last && cur !== n.__orig)) n.__orig = cur;
-  var want = LANG === "en" ? T(n.__orig) : n.__orig;
+  var want = (function (v) { return typeof v === "string" && /(^|[\s(])-\d/.test(v) ? v.replace(/(^|[\s(])-(\d)/g, "$1\u2212$2") : v; })(LANG === "en" ? T(n.__orig) : n.__orig);
   if (want !== cur) n.nodeValue = want;
   n.__last = want;
 }
