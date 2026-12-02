@@ -13,6 +13,7 @@
 ![Tools: 35](https://img.shields.io/badge/tools-35-orange.svg)
 ![Build: not required](https://img.shields.io/badge/build-not%20required-lightgrey.svg)
 ![Version: 0.60](https://img.shields.io/badge/version-0.60-blue.svg)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24750171.svg)](https://doi.org/10.5281/zenodo.24750171)
 
 ---
 
@@ -123,6 +124,7 @@ git clone https://gitee.com/doctorwanghao/semiconductor.git
   year         = {2026},
   publisher    = {Zenodo},
   institution  = {Wuhan University},
+  doi          = {10.5281/zenodo.24750171},
   url          = {https://github.com/eit-toolkit/semiconductor},
   license      = {MIT}
 }
