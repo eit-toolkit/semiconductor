@@ -4,9 +4,7 @@ title: "EIT-SP: Educational Interactive Toolkit for Semiconductor Physics"
 abbreviation: "EIT-SP"
 abstract: >-
   A series of single-file, zero-dependency interactive HTML tools for teaching and
-  learning semiconductor physics. It is organised according to the
-  chapter sequence of a standard
-  Chinese semiconductor-physics textbook: crystal structure and energy bands,
+  learning semiconductor physics. It covers crystal structure and energy bands,
   impurities and defects, carrier statistics, electrical conductivity,
   non-equilibrium carriers, pn junctions, semiconductor surfaces and MIS
   structures, and optical, thermoelectric and magnetic effects.
@@ -19,6 +17,10 @@ license: MIT
 type: software
 repository-code: "https://github.com/eit-toolkit/semiconductor"
 url: "https://eit-toolkit.github.io/semiconductor/index_en.htm"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24750171"
+    description: "Concept DOI (all versions)"
 keywords:
   - semiconductor physics
   - physics education
